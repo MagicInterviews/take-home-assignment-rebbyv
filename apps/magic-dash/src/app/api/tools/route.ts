@@ -51,6 +51,7 @@ export async function GET() {
   return NextResponse.json({
     tools: tools ?? [],
     teacherName: teacher?.name || 'All Teachers',
+    teacherId: teacher?.id,
     organizationName: teacher?.organizations?.name ?? "Your Organization",
     teacherActive: teacher?.active ?? true,
   });

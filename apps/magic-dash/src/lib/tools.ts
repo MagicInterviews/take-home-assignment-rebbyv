@@ -2,6 +2,7 @@ import { request } from "./request";
 
 export type ToolsData = {
   teacherName: string;
+  teacherId?: string;
   organizationName: string;
   teacherActive: boolean;
   tools: Array<{
@@ -19,6 +20,7 @@ export type ToolsData = {
 
 const defaultToolsData: ToolsData = {
   teacherName: '',
+  teacherId: undefined,
   organizationName: '',
   teacherActive: true,
   tools: [],

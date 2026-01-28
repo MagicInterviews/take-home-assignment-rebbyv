@@ -15,6 +15,7 @@ export default async function ToolsPage() {
       <ToolList
         tools={data.tools ?? []}
         teacherName={data?.teacherName}
+        teacherId={data?.teacherId}
         organizationName={data?.organizationName}
         teacherActive={data?.teacherActive}
       />
