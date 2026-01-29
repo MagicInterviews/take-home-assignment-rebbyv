@@ -69,6 +69,33 @@ export type Database = {
           },
         ]
       }
+      grade_levels: {
+        Row: {
+          code: string
+          created_at: string | null
+          display_name: string
+          id: string
+          sort_order: number
+          updated_at: string | null
+        }
+        Insert: {
+          code: string
+          created_at?: string | null
+          display_name: string
+          id?: string
+          sort_order: number
+          updated_at?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string | null
+          display_name?: string
+          id?: string
+          sort_order?: number
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       organizations: {
         Row: {
           created_at: string | null
@@ -89,6 +116,45 @@ export type Database = {
           updated_at?: string | null
         }
         Relationships: []
+      }
+      teacher_grade_levels: {
+        Row: {
+          created_at: string | null
+          grade_level_id: string
+          id: string
+          teacher_id: string
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          grade_level_id: string
+          id?: string
+          teacher_id: string
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          grade_level_id?: string
+          id?: string
+          teacher_id?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teacher_grade_levels_grade_level_id_fkey"
+            columns: ["grade_level_id"]
+            isOneToOne: false
+            referencedRelation: "grade_levels"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "teacher_grade_levels_teacher_id_fkey"
+            columns: ["teacher_id"]
+            isOneToOne: false
+            referencedRelation: "teachers"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       teacher_tools: {
         Row: {
@@ -166,6 +232,45 @@ export type Database = {
             columns: ["organization_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tool_grade_levels: {
+        Row: {
+          created_at: string | null
+          grade_level_id: string
+          id: string
+          tool_id: string
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          grade_level_id: string
+          id?: string
+          tool_id: string
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          grade_level_id?: string
+          id?: string
+          tool_id?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_grade_levels_grade_level_id_fkey"
+            columns: ["grade_level_id"]
+            isOneToOne: false
+            referencedRelation: "grade_levels"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tool_grade_levels_tool_id_fkey"
+            columns: ["tool_id"]
+            isOneToOne: false
+            referencedRelation: "tools"
             referencedColumns: ["id"]
           },
         ]

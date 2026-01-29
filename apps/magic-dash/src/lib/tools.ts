@@ -15,6 +15,7 @@ export type ToolsData = {
       disabled: boolean | null;
       teacher_id: string | null;
     }> | null;
+    tool_grade_levels: string[];
   }>;
 }
 
