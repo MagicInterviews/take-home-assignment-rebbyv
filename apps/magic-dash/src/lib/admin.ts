@@ -7,6 +7,7 @@ export type AdminData = {
     name: string;
     active: boolean;
     organization_id: string;
+    grade_level_ids: string[];
   }>;
 }
 

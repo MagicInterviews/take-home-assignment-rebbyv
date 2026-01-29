@@ -32,7 +32,7 @@ export async function GET() {
 
   const { data: teachers, error: teachersError } = await supabase
     .from("teachers")
-    .select("id, name, active, organization_id")
+    .select("id, name, active, organization_id, teacher_grade_levels ( grade_level_id )")
     .eq("organization_id", admin.organization_id)
     .order("name");
 
@@ -40,9 +40,20 @@ export async function GET() {
     return NextResponse.json({ error: teachersError.message }, { status: 500 });
   }
 
+  const teachersWithGradeLevels = (teachers ?? []).map((teacher) => ({
+    id: teacher.id,
+    name: teacher.name,
+    active: teacher.active,
+    organization_id: teacher.organization_id,
+    grade_level_ids:
+      (teacher.teacher_grade_levels as Array<{ grade_level_id: string }> | null)?.map(
+        (row) => row.grade_level_id,
+      ) ?? [],
+  }));
+
   return NextResponse.json({
     admin,
-    teachers: teachers ?? [],
+    teachers: teachersWithGradeLevels,
     organizationName: admin.organizations?.name ?? "Your Organization",
   });
 }

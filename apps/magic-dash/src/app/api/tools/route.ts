@@ -41,16 +41,30 @@ export async function GET() {
   const { data: tools, error: toolsError } = await supabase
     .from("tools")
     .select(
-      "id, name, description, created_at, updated_at, teacher_tools ( disabled, teacher_id )",
+      "id, name, description, created_at, updated_at, teacher_tools ( disabled, teacher_id ), tool_grade_levels ( grade_level_id )",
     );
 
   if (toolsError) {
     return NextResponse.json({ error: toolsError.message }, { status: 500 });
   }
 
+  const toolsWithGradeLevels = (tools ?? []).map((tool) => ({
+    id: tool.id,
+    name: tool.name,
+    description: tool.description,
+    created_at: tool.created_at,
+    updated_at: tool.updated_at,
+    teacher_tools: tool.teacher_tools,
+    tool_grade_levels:
+      (tool.tool_grade_levels as Array<{ grade_level_id: string }> | null)?.map(
+        (row) => row.grade_level_id,
+      ) ?? [],
+  }));
+
   return NextResponse.json({
-    tools: tools ?? [],
+    tools: toolsWithGradeLevels,
     teacherName: teacher?.name || 'All Teachers',
+    teacherId: teacher?.id,
     organizationName: teacher?.organizations?.name ?? "Your Organization",
     teacherActive: teacher?.active ?? true,
   });

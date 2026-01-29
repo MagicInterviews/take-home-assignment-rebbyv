@@ -2,6 +2,7 @@ import { request } from "./request";
 
 export type ToolsData = {
   teacherName: string;
+  teacherId?: string;
   organizationName: string;
   teacherActive: boolean;
   tools: Array<{
@@ -14,11 +15,13 @@ export type ToolsData = {
       disabled: boolean | null;
       teacher_id: string | null;
     }> | null;
+    tool_grade_levels: string[];
   }>;
 }
 
 const defaultToolsData: ToolsData = {
   teacherName: '',
+  teacherId: undefined,
   organizationName: '',
   teacherActive: true,
   tools: [],
